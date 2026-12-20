@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولد كلمات السر</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>مولد كلمات السر</h1>
+<p class="sub">كلمات سر قوية تتولد في متصفحك بس، مفيش حاجة بتتبعت لأي سيرفر.</p>
+<div class="out"><code id="password" dir="ltr"></code><button id="copy">نسخ</button></div>
+<div class="bar"><i id="fill"></i></div>
+<p id="strength" class="strength"></p>
+<label class="row">الطول: <b id="len-val">16</b>
+<input id="length" type="range" min="6" max="64" value="16"></label>
+<div class="opts">
+<label><input type="checkbox" id="upper" checked> حروف كبيرة ABC</label>
+<label><input type="checkbox" id="lower" checked> حروف صغيرة abc</label>
+<label><input type="checkbox" id="digits" checked> أرقام 123</label>
+<label><input type="checkbox" id="symbols" checked> رموز !@#</label>
+<label><input type="checkbox" id="ambiguous"> استبعد المتشابهة (l, 1, O, 0)</label>
+</div>
+<button id="generate" class="big">ولّد كلمة سر جديدة</button>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
