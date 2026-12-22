@@ -11,10 +11,14 @@ function pool(){
 function generate(){
   const chars=pool(), len=+$('length').value;
   if(!chars){$('password').textContent='اختار نوع حروف واحد على الأقل';return}
-  const rand=new Uint32Array(len);
-  crypto.getRandomValues(rand);
+  // Rejection sampling: plain % would slightly favour the first characters.
+  const limit=Math.floor(4294967296/chars.length)*chars.length;
+  const rand=new Uint32Array(1);
   let pw='';
-  for(let i=0;i<len;i++)pw+=chars[rand[i]%chars.length];
+  while(pw.length<len){
+    crypto.getRandomValues(rand);
+    if(rand[0]<limit)pw+=chars[rand[0]%chars.length];
+  }
   $('password').textContent=pw;
   const bits=len*Math.log2(chars.length);
   const pct=Math.min(100,bits/128*100);
@@ -26,8 +30,17 @@ $('length').oninput=()=>{$('len-val').textContent=$('length').value;generate()};
 document.querySelectorAll('.opts input').forEach(i=>i.onchange=generate);
 $('generate').onclick=generate;
 $('copy').onclick=async()=>{
-  await navigator.clipboard.writeText($('password').textContent);
-  $('copy').textContent='اتنسخت';
-  setTimeout(()=>$('copy').textContent='نسخ',1500);
+  const text=$('password').textContent;
+  if(!pool())return;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}
+  catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy')}catch(e2){ok=false}
+    ta.remove();
+  }
+  $('copy').textContent=ok?'اتنسخت':'فشل النسخ، انسخها يدويًا';
+  setTimeout(()=>$('copy').textContent='نسخ',2000);
 };
 generate();
